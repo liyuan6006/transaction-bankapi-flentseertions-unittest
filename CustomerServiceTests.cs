@@ -1,8 +1,11 @@
 ﻿using BankApi.Implementation;
 using BankApi.IntegrationTests.TestData;
+using BankApi.Interfaces;
 using BankApi.Models;
+using BankApi.Service;
 using FluentAssertions;
 using MongoDB.Driver;
+using Moq;
 using Xunit;
 namespace BankApi.IntegrationTests;
 
@@ -78,4 +81,27 @@ public class CustomerRepositoryTests
                 options => options
                     .Excluding(x => x.CreatedDate));
     }
+
+
+
+    [Fact]
+    public void CanWithdraw_Should_Return_False_When_Insufficient_Funds()
+    {
+        var customer =
+            new Customer
+            {
+                Balance = 100
+            };
+
+        var result =
+            _repo.CanWithdraw(
+                customer,
+                200);
+
+        result.Should().BeFalse();
+    }
+
+
+
+
 }
